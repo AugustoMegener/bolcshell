@@ -51,6 +51,7 @@ Singleton {
   readonly property color darkForeground: "#2b251e"
   readonly property color border: "#3b3026"
   readonly property color dim: "#866f50"
+  readonly property color dimHighlight: "#99805F"
   readonly property color text: "#d7c0a3"  
   readonly property color buttonColor: "#26211c"
   readonly property color mainButtonColor: "#5a4533"

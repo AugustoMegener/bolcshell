@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../Theme/"
-import "../MainMenu"
 
 Rectangle {
   id: rootRect

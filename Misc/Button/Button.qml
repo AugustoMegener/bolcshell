@@ -3,7 +3,12 @@ import "../../Theme/"
 
 Item {
     id: root
-    property real buttonWidth: content.implicitWidth + 20
+    property real buttonWidth: {
+        let maxWidth = 0
+        for (const child of content.children)
+            maxWidth = Math.max(maxWidth, child.implicitWidth)
+        return maxWidth + 20
+    }
     property real buttonHeight: 32
     property real buttonInsetShadowSize: 2
     property real cornerRadius: 8
@@ -50,10 +55,10 @@ Item {
         fragmentShader: "../../assets/shaders/button.frag.qsb"
     }
 
-    Row {
+    Item {
         id: content
-        anchors.centerIn: parent
-        anchors.verticalCenterOffset: mouseArea.pressed ? 1 : -1
+        anchors.fill: box
+        transform: Translate { y: mouseArea.pressed ? 1 : -1 }
     }
 
     MouseArea {

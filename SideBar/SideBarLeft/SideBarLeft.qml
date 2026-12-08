@@ -11,7 +11,7 @@ SideBar {
   side: "left"
 
 
-  RowLayout {
+/* RowLayout {
     anchors.fill: parent
     anchors.topMargin: 5
     anchors.leftMargin: 10
@@ -29,17 +29,6 @@ SideBar {
         }
       }
       Ribbon { }
- /*     Rectangle {
-
-      }
-      Item {
-        Layout.preferredWidth: 35
-        Layout.preferredHeight: 35
-        Layout.alignment: Qt.AlignHCenter
-        MainMenuToggle {
-          anchors.centerIn: parent
-        }
-      }*/
     }
 
     ColumnLayout {
@@ -54,6 +43,6 @@ SideBar {
       }
 
     }
-  }
+  }*/
 
 }

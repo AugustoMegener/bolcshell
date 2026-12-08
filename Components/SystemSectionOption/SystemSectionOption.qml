@@ -1,4 +1,3 @@
-
 pragma ComponentBehavior: Bound
 
 import Quickshell.Hyprland
@@ -34,6 +33,25 @@ Item {
     id: wsContent
 
     anchors.fill: parent
+
+
+    anchors.topMargin: !option.isFocused? (mouse.pressed ? 2 : mouse.containsMouse ? -3 : 0) : 0
+    anchors.bottomMargin: !option.isFocused? (mouse.pressed ? -2 : mouse.containsMouse ? 3 : 0) : 0
+
+    Behavior on anchors.topMargin {
+      NumberAnimation {
+        duration: 200
+        easing.type: Easing.InOutQuad
+      }
+    }
+
+    Behavior on anchors.bottomMargin {
+      NumberAnimation {
+        duration: 200
+        easing.type: Easing.InOutQuad
+      }
+    }
+
     radius: 8
     border.width: 1
     border.color: option.isFocused ? option.highlightColor : Theme.transparent
@@ -73,15 +91,17 @@ Item {
       source: icon
       brightness: 1.0
       colorization: 1.0
-      colorizationColor: option.isFocused || (option.isUrgent && option.blink)? option.highlightColor : Theme.dim
+      colorizationColor: option.isFocused || (option.isUrgent && option.blink)? option.highlightColor : mouse.containsMouse? Theme.dimHighlight : Theme.dim
     }
 
     MouseArea {
+      id: mouse
       anchors.fill: parent
-      cursorShape: Qt.PointingHandCursor
+      cursorShape: if (!option.isFocused) Qt.PointingHandCursor
+      hoverEnabled: true
       onClicked: {
 
-          ShellState.systemSectionIndex = option.count
+        ShellState.systemSectionIndex = option.count
         option.clicked()
       }
 

@@ -7,7 +7,6 @@ import Quickshell.Io
 
 Item {
   id: sessionManager
-  required property QtObject window
   required property bool managerEnabled
   Layout.topMargin: 10
   Layout.fillWidth: true

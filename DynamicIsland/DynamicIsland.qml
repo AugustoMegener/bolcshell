@@ -9,8 +9,8 @@ import QtQuick.Effects
 
 
 PanelWindow {
-    width: islandRect.width + 40
-    height: islandRect.height + 40
+    implicitWidth: islandRect.width + 40
+    implicitHeight: islandRect.height + 40
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: MainMenuState.isMainMenuOpen?  WlrLayer.Overlay : WlrLayer.Top
     color: "transparent"
@@ -40,27 +40,42 @@ PanelWindow {
         states: [
             State {
                 name: DynamicIslandState.State.Idle
-                PropertyChanges { target: islandRect; width: 50; radius: 16; color: "#1e1b18" }
-                PropertyChanges { target: logoOverlay; color: Theme.activeAltColor; y: 0; opacity: 1 }
+                PropertyChanges {
+                    islandRect.width: 50
+                    islandRect.radius: 16
+                    islandRect.color: "#1e1b18"
+                }
+                PropertyChanges {
+                    logoOverlay.colorizationColor: Theme.activeAltColor
+                    logoOverlay.y: 0
+                    logoOverlay.opacity: 1
+                }
             },
             State {
                 name: DynamicIslandState.State.MainModding
                 PropertyChanges {
-                  target: islandRect;
-                  width: 50;
-                  radius: 50;
-                  color: Theme.activeAltLightColor
-                  layer.effect: null
+                    islandRect.width: 50
+                    islandRect.radius: 50
+                    islandRect.color: Theme.activeAltLightColor
+                    islandRect.layer.effect: null
                 }
-                PropertyChanges { target: logoOverlay; color: "white"; opacity: 1; width: 40; height: 40;  }
-                PropertyChanges { target: icon; width: 40; height: 40;  }
+                PropertyChanges {
+                    logoOverlay.colorizationColor: "white"
+                    logoOverlay.opacity: 1
+                    logoOverlay.width: 40
+                    logoOverlay.height: 40
+                }
+                PropertyChanges {
+                    icon.width: 40
+                    icon.height: 40
+                }
             }
         ]
 
         transitions: Transition {
             from: "*"; to: "*"
             NumberAnimation { properties: "width,height,radius,y,opacity"; duration: 300; easing.type: Easing.InOutCubic }
-            ColorAnimation { properties: "color"; duration: 300 }
+            ColorAnimation { properties: "color,colorizationColor"; duration: 300 }
         }
 
         Image {

@@ -8,37 +8,42 @@ import "../../Misc/Toggle/"
 import "../../Misc/Button/"
 import "../../Theme/"
 
-Column {
+Item {
 
-  spacing: -5
+  Column {
+    id: header
+    anchors.left: parent.left
+    anchors.right: parent.right
+    spacing: -5
 
-  Item {
-    width: 50
-    height: 8
-  }
-
-  Item {
-    width: parent.width
-    implicitHeight: Math.max(bluetoothText.implicitHeight, bluetoothToggle.implicitHeight) + 15
-
-    Text {
-      id: bluetoothText
-      text: qsTr("Bluetooth")
-      font.pixelSize: 15
-      font.family: "Bricolage Grotesque"
-      font.weight: Font.ExtraBold
-      color: Theme.text
-      anchors.left: parent.left
-      anchors.leftMargin: 16
+    Item {
+      width: 50
+      height: 8
     }
 
-    Toggle {
-      id: bluetoothToggle
-      anchors.right: parent.right
-      anchors.rightMargin: 10
-      anchors.verticalCenter: bluetoothText.verticalCenter
-      checked: Bluetooth.defaultAdapter.enabled
-      onClicked: Bluetooth.defaultAdapter.enabled = !Bluetooth.defaultAdapter.enabled
+    Item {
+      width: parent.width
+      implicitHeight: Math.max(bluetoothText.implicitHeight, bluetoothToggle.implicitHeight) + 15
+
+      Text {
+        id: bluetoothText
+        text: qsTr("Bluetooth")
+        font.pixelSize: 15
+        font.family: "Bricolage Grotesque"
+        font.weight: Font.ExtraBold
+        color: Theme.text
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+      }
+
+      Toggle {
+        id: bluetoothToggle
+        anchors.right: parent.right
+        anchors.rightMargin: 10
+        anchors.verticalCenter: bluetoothText.verticalCenter
+        checked: Bluetooth.defaultAdapter?.enabled ?? false
+        onClicked: if (Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.enabled = !Bluetooth.defaultAdapter.enabled
+      }
     }
   }
 
@@ -49,7 +54,7 @@ Column {
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.rightMargin: -8
-    anchors.top: bluetoothText.parent.bottom
+    anchors.top: header.bottom
     anchors.bottom: parent.bottom
 
     clip: true
@@ -74,7 +79,7 @@ Column {
 
       id: content
 
-      visible: Bluetooth.defaultAdapter.enabled
+      visible: Bluetooth.defaultAdapter?.enabled ?? false
       anchors.left: parent.left
       anchors.right: parent.right
 
@@ -144,23 +149,24 @@ Column {
               }
 
               Item {
-                height: childrenRect.height
+                height: Math.max(deviceRow.height, deviceActions.height)
 
                 anchors.left: parent.left
                 anchors.right: parent.right
 
 
                 Row {
+                  id: deviceRow
                   anchors.left: parent.left
                   spacing: 5
                   Image {
-                    source: Quickshell.iconPath(device.modelData.icon) 
+                    source: Quickshell.iconPath(device.modelData.icon, true) || Qt.resolvedUrl("../../assets/icons/bluetooth.svg")
 
                     width: 30
                     fillMode: Image.PreserveAspectFit
 
                     Component.onCompleted: {
-                      console.log(Quickshell.iconPath(device.modelData.icon))
+                      // console.log(Quickshell.iconPath(device.modelData.icon))
                     }
                   }
                   Column {
@@ -184,6 +190,7 @@ Column {
                   }
                 }
                 Row {
+                  id: deviceActions
                   anchors.right: parent.right
                   // anchors.rightMargin: -5
                   anchors.verticalCenter: parent.verticalCenter
@@ -242,7 +249,7 @@ Column {
         implicitHeight: pairablesLayout.implicitHeight
 
         onOpenChanged: {
-          Bluetooth.defaultAdapter.discovering = open
+          if (Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.discovering = open
         }
 
         Column {
@@ -335,7 +342,7 @@ Column {
                       spacing: 5
 
                       Image {
-                        source: Quickshell.iconPath(pairable.modelData.icon)
+                        source: Quickshell.iconPath(pairable.modelData.icon, true) || Qt.resolvedUrl("../../assets/icons/bluetooth.svg")
                         width: 20
                         fillMode: Image.PreserveAspectFit
                       }

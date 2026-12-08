@@ -4,11 +4,10 @@ import QtQuick
 import "../Theme"
 import "./TopBarLeft"
 import "./TopBarRight"
-import "../SideBar"
 import "../Components/TrayList"
 import "../ShellState"
 
-import "../SideBar/"
+import "../SideBarPanel/"
 
 Variants {
   model: Quickshell.screens;
@@ -32,15 +31,15 @@ Variants {
     width: modelData.width
 
 
-    Rectangle {
+    /* Rectangle {
 
       anchors.fill: parent
-      /*anchors.top: parent.top
-       anchors.bottom: parent.bottom
-       anchors.left: parent.left
+      //anchors.top: parent.top
+       //anchors.bottom: parent.bottom
+       //anchors.left: parent.left
 
 
-       width: parent.width */
+       //width: parent.width 
 
        //anchors.leftMargin: SideBarState.leftOpen? SideBarState.leftWidth : 0
 
@@ -68,7 +67,7 @@ Variants {
            rightPadding: SideBarState.rightOpen? 15 : 0    
          }
        }
-     }
+     } */
 
 
    }

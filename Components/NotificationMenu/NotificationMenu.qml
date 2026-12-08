@@ -11,27 +11,33 @@ import "../../Services/NotificationStatus/"
 import "../../Misc/Button/"
 import "../../Misc/TextInput/"
 
-Column {
-  spacing: -5
+Item {
 
-  Item {
-    width: 50
-    height: 8
-  }
+  Column {
+    id: header
+    anchors.left: parent.left
+    anchors.right: parent.right
+    spacing: -5
 
-  Item {
-    width: parent.width
-    implicitHeight: notificationsText.implicitHeight + 15
+    Item {
+      width: 50
+      height: 8
+    }
 
-    Text {
-      id: notificationsText
-      text: qsTr("Notifications")
-      font.pixelSize: 15
-      font.family: "Bricolage Grotesque"
-      font.weight: Font.ExtraBold
-      color: Theme.text
-      anchors.left: parent.left
-      anchors.leftMargin: 16
+    Item {
+      width: parent.width
+      implicitHeight: notificationsText.implicitHeight + 15
+
+      Text {
+        id: notificationsText
+        text: qsTr("Notifications")
+        font.pixelSize: 15
+        font.family: "Bricolage Grotesque"
+        font.weight: Font.ExtraBold
+        color: Theme.text
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+      }
     }
   }
 
@@ -41,7 +47,7 @@ Column {
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.rightMargin: -8
-    anchors.top: notificationsText.parent.bottom
+    anchors.top: header.bottom
     anchors.bottom: parent.bottom
 
     clip: true
@@ -257,6 +263,7 @@ Column {
                 }
 
                 Image {
+                  anchors.centerIn: parent
                   source: "../../assets/icons/send-horizontal.svg"
                   width: 15
                   height: 15

@@ -17,10 +17,12 @@ Row {
     height: 33
     width: expanded ? 22 : -4
 
+  
+
     property bool expanded: false
 
     Behavior on width {
-      NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+      NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
     }
 
     Timer {

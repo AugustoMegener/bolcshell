@@ -8,9 +8,6 @@ Singleton {
 
     property alias trackedNotifications: server.trackedNotifications
 
-    onTrackedNotificationsChanged: {
-      console.log("merda: " + trackedNotifications.list.lenght)
-    }
 
     NotificationServer {
         id: server

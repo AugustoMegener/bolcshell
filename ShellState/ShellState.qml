@@ -6,18 +6,29 @@ import Quickshell.Io
 import QtQuick
 import Quickshell.Wayland
 import Quickshell.Hyprland
-import "../SideBar/"
+import "../SideBarPanel/"
 import "../MainMenu/"
 import Qt.labs.folderlistmodel
 
 Singleton {
   id: root 
 
+
+  property int sidebarLeftWidth: 300
+  property int sidebarRightWidth: 300
+  property bool sidebarLeftOpen: false
+  property bool sidebarRightOpen: false
+  property bool sidebarClickLock: false
+
+  property bool sidebarLeftAnimating: false
+  property bool sidebarRightAnimating: false
+
+  property int animationSpeedSec: 5
   property bool started: false
 
   Timer {
     interval: 2000
-    running: true
+    running: !root.started
     repeat: false
 
     onTriggered: root.started = true
@@ -26,11 +37,13 @@ Singleton {
   property bool sidebarsEnabled: true
 
   onSidebarsEnabledChanged: {
-    SideBarState.leftOpen = false
-    SideBarState.rightOpen = false
+    ShellState.sidebarLeftOpen = false
+    ShellState.sidebarRightOpen = false
   }
 
   property int systemSectionIndex
+
+  Component.onCompleted: systemSectionIndex = Hyprland.focusedWorkspace.id 
 
   property int visibleWorkspacesAmount: Math.max(4, ...Hyprland.workspaces.values.map((it) => { return it.id }))
 

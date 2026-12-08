@@ -1,4 +1,3 @@
-
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -36,7 +35,29 @@ ColumnLayout {
         height: 33
         anchors.top: parent.top
 
+        HoverHandler {
+          cursorShape: if (!topTabButton.isCurrent) Qt.PointingHandCursor
+        }
+
         background: Rectangle {
+          anchors.fill: parent
+          anchors.topMargin: !topTabButton.isCurrent? (topTabButton.pressed ? 2 : topTabButton.hovered ? -3 : 0) : 0
+          anchors.bottomMargin: !topTabButton.isCurrent? (topTabButton.pressed ? -2 : topTabButton.hovered ? 3 : 0) : 0
+
+          Behavior on anchors.topMargin {
+            NumberAnimation {
+              duration: 200
+              easing.type: Easing.InOutQuad
+            }
+          }
+
+          Behavior on anchors.bottomMargin {
+            NumberAnimation {
+              duration: 200
+              easing.type: Easing.InOutQuad
+            }
+          }
+
           color: topTabButton.isCurrent? Theme.darkBackgound : "transparent"
           radius: 3
           border.width: topTabButton.isCurrent? 1 : 0
@@ -50,6 +71,7 @@ ColumnLayout {
             property real radius: 3.0
             fragmentShader: "../../assets/shaders/innershadow.frag.qsb"
           }
+
           Image {
             id: topTabButtonIcon
 
@@ -64,7 +86,9 @@ ColumnLayout {
               anchors.fill: parent
               brightness: 1.0
               colorization: 1.0
-              colorizationColor: topTabButton.isCurrent? Theme.text : Theme.dim
+              colorizationColor: topTabButton.isCurrent ? Theme.text
+                               : topTabButton.hovered ? Theme.dimHighlight
+                               : Theme.dim
               source: topTabButtonIcon
             }
           }
@@ -72,10 +96,6 @@ ColumnLayout {
       }
     }
   }
-
-
-
-
 
   StackLayout {
     Layout.fillWidth: true

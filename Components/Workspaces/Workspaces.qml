@@ -15,7 +15,7 @@ Repeater {
 
     required property int modelData
     property int workspaceId: modelData + 1
-    property var workspaceData: Hyprland.workspaces.values.find(ws => ws.id === workspaceOption.workspaceId)
+    property var workspaceData: Hyprland.workspaces.values.find(ws => ws.id === workspaceOption.workspaceId) ?? null
 
     count: modelData
     isUrgent: workspaceData ? workspaceData.urgent : false

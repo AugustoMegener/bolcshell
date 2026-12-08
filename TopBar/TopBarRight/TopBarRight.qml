@@ -1,7 +1,7 @@
 import QtQuick
-import "../../SideBar/SideBarToggle"
+import "../../SideBarPanel/SideBarToggle"
 
-import "../../SideBar"
+import "../../SideBarPanel"
 import "../../Components/NetworkStatus/"
 import "../../Components/CapslockStatus/"
 import "../../Components/BatterySatus/"

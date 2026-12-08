@@ -1,15 +1,14 @@
 //@ pragma UseQApplication
 pragma ComponentBehavior: Bound
 import Quickshell
-import Quickshell.Services.Notifications 
 import QtQuick
-import "./TopBar"
-import "./Border"
+import "./Panel/TopBarPanel"
 import "./KeyboardRgb.qml"
-import "./SideBar/SideBarLeft"
-import "./SideBar/SideBarRight"
+import "./Panel/SideBarPanel/SideBarPanelLeft"
+import "./Panel/SideBarPanel/SideBarPanelRight"
 import "./MainMenu/"
 import "./DynamicIsland/"
+import "./ShellWindow/"
 
 ShellRoot { 
   id: root 
@@ -17,14 +16,14 @@ ShellRoot {
   MainMenuShortcut {} 
 
 
-  SideBarRight {
+  SideBarPanelRight {
 
   }
-  SideBarLeft {
+  SideBarPanelLeft {
 
   }
 
-  Variants {
+  /*Variants {
     model: Quickshell.screens
     delegate: Component {
       Border {
@@ -32,11 +31,14 @@ ShellRoot {
         screen: modelData
       }
     }
+  }*/
+
+
+  TopBarPanel {}
+
+  ShellWindow {
+
   }
-
-  KeyboardRgb {}
-
-  TopBar {}
 
   // MainMenu {} 
 
@@ -45,6 +47,7 @@ ShellRoot {
     margins.top: 5
   }
 
+  KeyboardRgb {}
 } 
 
 

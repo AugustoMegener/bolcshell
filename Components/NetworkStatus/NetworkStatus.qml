@@ -21,7 +21,7 @@ Item {
       source: icon
       brightness: 1.0
       colorization: 1.0
-      colorizationColor: Theme.colorRed
+      colorizationColor: Theme.dim //Theme.colorRed
     }
   }
 }
