@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import "../../Theme"
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 Row {
 
@@ -28,10 +28,12 @@ Row {
         anchors.fill: parent
       }
 
-      ColorOverlay {
+      MultiEffect {
         anchors.fill: calendarIcon
         source: calendarIcon
-        color: Theme.dim
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: Theme.dim
       }
     }
 
@@ -57,10 +59,12 @@ Row {
         anchors.fill: parent
       }
 
-      ColorOverlay {
+      MultiEffect {
         anchors.fill: clockIcon
         source: clockIcon
-        color: Theme.dim
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: Theme.dim
       }
     }
 

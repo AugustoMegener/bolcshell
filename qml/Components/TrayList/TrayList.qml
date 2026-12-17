@@ -1,5 +1,5 @@
 pragma ComponentBehavior: Bound
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray 

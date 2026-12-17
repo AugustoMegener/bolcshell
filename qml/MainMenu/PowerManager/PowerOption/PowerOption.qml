@@ -3,7 +3,7 @@ import "../../../Misc/Button/"
 import "../../../Theme/"
 import Quickshell
 
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 
 Button {
@@ -41,10 +41,12 @@ Button {
       source: "../../../assets/icons/" + menuOption.iconPath
     }
 
-    ColorOverlay {
+    MultiEffect {
       anchors.fill: icon
       source: icon
-      color: Theme.text
+      brightness: 1.0
+      colorization: 1.0
+      colorizationColor: Theme.text
     }
   }
 }

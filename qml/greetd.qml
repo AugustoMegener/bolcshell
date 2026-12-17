@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Services.Notifications 
 import QtQuick
 
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 import "./Theme"
 import "./Greetd/LoginWindow/"
@@ -94,10 +94,12 @@ ShellRoot {
             anchors.fill: parent
           }
 
-          ColorOverlay {
+          MultiEffect {
             anchors.fill: calendarIcon
             source: calendarIcon
-            color: Theme.dim
+            brightness: 1.0
+            colorization: 1.0
+            colorizationColor: Theme.dim
           }
         }
 
@@ -123,10 +125,12 @@ ShellRoot {
             anchors.fill: parent
           }
 
-          ColorOverlay {
+          MultiEffect {
             anchors.fill: clockIcon
             source: clockIcon
-            color: Theme.dim
+            brightness: 1.0
+            colorization: 1.0
+            colorizationColor: Theme.dim
           }
         }
 

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 Shape {
   id: root
@@ -102,10 +102,12 @@ Shape {
       source: "../../assets/icons/grip-vertical.svg"
     }
 
-    ColorOverlay {
+    MultiEffect {
         anchors.fill: icon
         source: icon
-        color: root.gripColor
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: root.gripColor
     }
   }
 }

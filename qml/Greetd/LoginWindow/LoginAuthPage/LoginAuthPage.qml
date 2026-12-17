@@ -7,7 +7,7 @@ import QtQuick.Effects
 import Quickshell.Services.Greetd 
 import QtQuick.VectorImage
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../../../Theme"
 import "../../../Misc/TextInput/"
 
@@ -107,10 +107,12 @@ Column {
         visible: false
       }
 
-      ColorOverlay {
+      MultiEffect {
         anchors.fill: logOutIcon
         source: logOutIcon
-        color: Theme.dim
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: Theme.dim
       }
 
 
@@ -153,10 +155,12 @@ Column {
         anchors.fill: parent
       }
 
-      ColorOverlay {
+      MultiEffect {
         anchors.fill: pwdIcon
         source: pwdIcon
-        color: Theme.dim
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: Theme.dim
       }
     }
 

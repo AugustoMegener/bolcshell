@@ -2,7 +2,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Controls.Basic 
 import "../../../Components/QuickSettings/"
@@ -56,10 +56,12 @@ ColumnLayout {
             width: 15
             height: 15
 
-            ColorOverlay {
+            MultiEffect {
 
               anchors.fill: parent
-              color: topTabButton.isCurrent? Theme.text : Theme.dim
+              brightness: 1.0
+              colorization: 1.0
+              colorizationColor: topTabButton.isCurrent? Theme.text : Theme.dim
               source: topTabButtonIcon
             }
           }

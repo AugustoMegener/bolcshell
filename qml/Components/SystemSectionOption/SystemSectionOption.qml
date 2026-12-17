@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import Quickshell.Hyprland
 import QtQuick
 
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../../Theme"
 import "../../ShellState/"
 
@@ -68,10 +68,12 @@ Item {
       onTriggered: option.blink = !option.blink      
     }
 
-    ColorOverlay { 
+    MultiEffect { 
       anchors.fill: icon
       source: icon
-      color: option.isFocused || (option.isUrgent && option.blink)? option.highlightColor : Theme.dim
+      brightness: 1.0
+      colorization: 1.0
+      colorizationColor: option.isFocused || (option.isUrgent && option.blink)? option.highlightColor : Theme.dim
     }
 
     MouseArea {

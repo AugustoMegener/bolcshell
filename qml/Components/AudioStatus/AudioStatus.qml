@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.VectorImage
 import "../AudioStatus/AudioState"
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../../Theme"
 
 Item {
@@ -19,10 +19,12 @@ Item {
     smooth: false 
   }
 
-  ColorOverlay {
+  MultiEffect {
     anchors.fill: icon
     source: icon
-    color: Theme.dim
+    brightness: 1.0
+    colorization: 1.0
+    colorizationColor: Theme.dim
   }
 
   MouseArea {

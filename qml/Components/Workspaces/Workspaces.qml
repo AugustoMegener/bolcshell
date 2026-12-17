@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import Quickshell.Hyprland
 import QtQuick
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../../Theme"
 import "../SystemSectionOption/"
 import "../../ShellState/"

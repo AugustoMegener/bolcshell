@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 import QtQuick.Controls.Basic 
 import Quickshell.Services.Notifications 
@@ -97,10 +97,12 @@ Column {
 
               fillMode: Image.PreserveAspectFit
 
-              ColorOverlay {
+              MultiEffect {
                 anchors.fill: parent
                 source: parent
-                color: Theme.dim
+                brightness: 1.0
+                colorization: 1.0
+                colorizationColor: Theme.dim
               }
             }
 
@@ -259,10 +261,12 @@ Column {
                   width: 15
                   height: 15
 
-                  ColorOverlay {
+                  MultiEffect {
                     anchors.fill: parent
                     source: parent
-                    color: Theme.dim
+                    brightness: 1.0
+                    colorization: 1.0
+                    colorizationColor: Theme.dim
                   }
                 }
               }

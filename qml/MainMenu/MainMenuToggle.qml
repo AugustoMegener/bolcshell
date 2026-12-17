@@ -1,6 +1,6 @@
 import QtQuick
 import "../Theme/"
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../MainMenu"
 import "../Misc/Button"
 
@@ -24,10 +24,12 @@ Button {
         sourceSize.height: height
   }
 
-  ColorOverlay {
+  MultiEffect {
     anchors.fill: icon
     source: icon
-    color: Theme.activeAltLightColor
+    brightness: 1.0
+    colorization: 1.0
+    colorizationColor: Theme.activeAltLightColor
   }
 
 
@@ -93,9 +95,11 @@ Item {
         sourceSize.height: height
   }
 
-  ColorOverlay {
+  MultiEffect {
     anchors.fill: icon
     source: icon
-    color: parent.hovered? Theme.background : Theme.activeAltColor
+    brightness: 1.0
+    colorization: 1.0
+    colorizationColor: parent.hovered? Theme.background : Theme.activeAltColor
   }
 }*/

@@ -1,4 +1,4 @@
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import QtQuick
 import Quickshell.Hyprland
 import "../Workspaces/"
@@ -56,11 +56,13 @@ Row {
       anchors.centerIn: parent
     }
 
-    ColorOverlay {
+    MultiEffect {
       visible: newWorkspaceContainer.expanded
       anchors.fill: icon
       source: icon
-      color: Theme.dim
+      brightness: 1.0
+      colorization: 1.0
+      colorizationColor: Theme.dim
     }
   }
 

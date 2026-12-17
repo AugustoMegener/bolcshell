@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import "../../Theme"
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 Item {
   id: root
@@ -31,10 +31,12 @@ Process {
       height: 16
       anchors.centerIn: parent
       source: "../../assets/icons/case-upper.svg"
-      ColorOverlay {
+      MultiEffect {
         anchors.fill: icon
         source: icon
-        color: Theme.background
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: Theme.background
       }
     }
   }

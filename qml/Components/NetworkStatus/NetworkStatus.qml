@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell.Networking 
 import "../../Theme"
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 Item {
   implicitWidth: 25
@@ -16,10 +16,12 @@ Item {
     anchors.centerIn: parent
     source: "../../assets/icons/globe-off.svg"
 
-    ColorOverlay {
+    MultiEffect {
       anchors.fill: icon
       source: icon
-      color: Theme.colorRed
+      brightness: 1.0
+      colorization: 1.0
+      colorizationColor: Theme.colorRed
     }
   }
 }

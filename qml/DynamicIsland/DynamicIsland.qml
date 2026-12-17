@@ -5,7 +5,7 @@ import "../Theme"
 import "../MainMenu/"
 import "../ShellState"
 import "."
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 
 PanelWindow {
@@ -73,11 +73,13 @@ PanelWindow {
             source: `../assets/icons/distros-logo/${Theme.distroId}.svg`
         }
 
-        ColorOverlay {
+        MultiEffect {
             id: logoOverlay
             anchors.fill: icon
             source: icon
-            color: Theme.activeAltColor
+            brightness: 1.0
+            colorization: 1.0
+            colorizationColor: Theme.activeAltColor
         }
     }
 }

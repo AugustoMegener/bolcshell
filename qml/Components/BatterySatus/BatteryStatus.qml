@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import "../../Theme"
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import Quickshell.Services.UPower
 import QtQuick.VectorImage
 
@@ -40,10 +40,12 @@ Row {
 
       preferredRendererType: VectorImage.CurveRenderer
     }
-    ColorOverlay {
+    MultiEffect {
       anchors.fill: battery_icon_mask
       source: battery_icon_mask
-      color: Theme.background
+      brightness: 1.0
+      colorization: 1.0
+      colorizationColor: Theme.background
 
       visible: battery.batteryLow || UPower.displayDevice.state == UPowerDeviceState.Charging
       enabled: battery.batteryLow || UPower.displayDevice.state == UPowerDeviceState.Charging
@@ -56,10 +58,12 @@ Row {
       preferredRendererType: VectorImage.CurveRenderer
       visible: false
     }
-    ColorOverlay {
+    MultiEffect {
       anchors.fill: battery_icon
       source: battery_icon
-      color: battery.batteryLow ? Theme.activeAltColor : Theme.dim
+      brightness: 1.0
+      colorization: 1.0
+      colorizationColor: battery.batteryLow ? Theme.activeAltColor : Theme.dim
     }
   }
 

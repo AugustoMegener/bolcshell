@@ -1,6 +1,6 @@
 import Quickshell
 import QtQuick
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 import "../MainMenu"
 import "../Theme"

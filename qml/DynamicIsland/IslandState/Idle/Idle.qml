@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell.Wayland
 import "../../../Theme"
 import "../../IslandState"
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 Item {
   implicitWidth: 50
@@ -19,9 +19,11 @@ Item {
     source: `../../../assets/icons/distros-logo/${Theme.distroId}.svg`
   }
 
-  ColorOverlay {
+  MultiEffect {
     anchors.fill: icon
     source: icon
-    color:  Theme.activeAltColor
+    brightness: 1.0
+    colorization: 1.0
+    colorizationColor:  Theme.activeAltColor
   }
 }

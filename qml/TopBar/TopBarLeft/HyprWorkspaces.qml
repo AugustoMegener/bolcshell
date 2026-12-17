@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import Quickshell.Hyprland
 import QtQuick
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../../Theme"
 
 Repeater {
@@ -63,10 +63,12 @@ Repeater {
         onTriggered: workspace.blink = !workspace.blink      
       }
 
-      ColorOverlay { 
+      MultiEffect { 
         anchors.fill: icon
         source: icon
-        color: workspace.isFocused || (workspace.isUrgent && workspace.blink)? Theme.altColor(workspace.modelData) : Theme.dim
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: workspace.isFocused || (workspace.isUrgent && workspace.blink)? Theme.altColor(workspace.modelData) : Theme.dim
       }
 
       MouseArea {

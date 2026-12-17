@@ -6,7 +6,7 @@ import QtQuick
 
 import QtQuick.VectorImage
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../../../Theme"
 import "../../../Misc/TextInput/"
 import "../../../Misc/Dropdown/"
@@ -83,10 +83,12 @@ Column {
         anchors.fill: parent
       }
 
-      ColorOverlay {
+      MultiEffect {
         anchors.fill: userIcon
         source: userIcon
-        color: Theme.dim
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: Theme.dim
       }
     }
 
@@ -114,10 +116,12 @@ Column {
         anchors.fill: parent
       }
 
-      ColorOverlay {
+      MultiEffect {
         anchors.fill: sessionIcon
         source: sessionIcon
-        color: Theme.dim
+        brightness: 1.0
+        colorization: 1.0
+        colorizationColor: Theme.dim
       }
     }
 

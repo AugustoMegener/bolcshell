@@ -3,7 +3,7 @@ import Quickshell.Io
 import QtQuick
 
 import QtQuick.VectorImage
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import "../../Theme"
 import "../../Misc/Button/"
 import "../../ShellState/"
@@ -67,10 +67,12 @@ Column {
                 anchors.fill: parent
               }
 
-              ColorOverlay {
+              MultiEffect {
                 anchors.fill: backIcon
                 source: backIcon
-                color: Greetd.state == GreetdState.Authenticating? "#483D2E" : "#866F51"
+                brightness: 1.0
+                colorization: 1.0
+                colorizationColor: Greetd.state == GreetdState.Authenticating? "#483D2E" : "#866F51"
               }
 
               MouseArea {
@@ -96,10 +98,12 @@ Column {
                 anchors.fill: parent
               }
 
-              ColorOverlay {
+              MultiEffect {
                 anchors.fill: fowardIcon
                 source: fowardIcon
-                color: "#483D2E"
+                brightness: 1.0
+                colorization: 1.0
+                colorizationColor: "#483D2E"
               }
             }
           }
