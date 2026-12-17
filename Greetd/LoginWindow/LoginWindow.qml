@@ -19,6 +19,38 @@ Column {
 
   signal submit() 
 
+  property bool autoLoginTried: false
+
+  function tryAutoLogin() {
+    if (autoLoginTried)
+      return
+    if (Greetd.state != GreetdState.Inactive)
+      return
+
+    const user = ShellState.cache.lastGreeterUser
+    const session = ShellState.cache.lastGreeterSession
+
+    if (!user || !session)
+      return
+
+    autoLoginTried = true
+    Greetd.createSession(user)
+  }
+
+  Component.onCompleted: tryAutoLogin()
+
+  Connections {
+    target: ShellState.cache
+
+    function onLastGreeterUserChanged() {
+      root.tryAutoLogin()
+    }
+
+    function onLastGreeterSessionChanged() {
+      root.tryAutoLogin()
+    }
+  }
+
   Rectangle {
     width: parent.width
     height: content.implicitHeight
@@ -159,12 +191,6 @@ Column {
         id: loginUserPage
 
         visible: Greetd.state == GreetdState.Inactive
-
-        Component.onCompleted: {
-          if (Greetd.state == GreetdState.Inactive && ShellState.cache.lastGreeterUser && ShellState.cache.lastGreeterSession) {
-            Greetd.createSession(ShellState.cache.lastGreeterUser)
-          }
-        }
       }
 
 
@@ -206,12 +232,14 @@ Column {
           anchors.margins: 30
 
           onClicked: {
+            root.autoLoginTried = true
             root.submit()
             if (Greetd.state == GreetdState.Inactive) loginUserPage.submit()
             if (Greetd.state == GreetdState.Authenticating) loginAuthPage.submit()
           }
 
           Text {
+            anchors.centerIn: parent
             text: qsTr("Login")
             color: Theme.text
           }

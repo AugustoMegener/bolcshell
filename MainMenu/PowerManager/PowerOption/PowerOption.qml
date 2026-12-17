@@ -27,6 +27,7 @@ Button {
 
 
   Item {
+    anchors.centerIn: parent
     width: 18
     height: 18
     opacity: 0.75

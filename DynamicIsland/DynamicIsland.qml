@@ -12,7 +12,7 @@ PanelWindow {
     implicitWidth: islandRect.width + 40
     implicitHeight: islandRect.height + 40
     exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.layer: MainMenuState.isMainMenuOpen?  WlrLayer.Overlay : WlrLayer.Top
+    WlrLayershell.layer: MainMenuState.isMainMenuActive?  WlrLayer.Overlay : WlrLayer.Top
     color: "transparent"
 
     Rectangle {

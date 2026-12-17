@@ -17,8 +17,16 @@ Rectangle {
     anchors.fill: parent
 
     anchors.topMargin: 5
-    anchors.leftMargin: 10
+    anchors.leftMargin: ShellState.started? 10 : -fixedPart.width
     anchors.bottomMargin: 10
+
+
+    Behavior on anchors.leftMargin {
+      NumberAnimation {
+        duration: ShellState.animationSpeedSec * 100
+        easing.type: Easing.InOutQuad
+      }
+    }
 
     ColumnLayout {
       id: fixedPart

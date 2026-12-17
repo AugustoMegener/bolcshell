@@ -31,7 +31,7 @@ Column {
         visible: !AudioState.muted
         anchors.verticalCenter: parent.verticalCenter
         id: volumeField
-        text: Math.round(AudioState.sink.audio.volume * 100)
+        text: Math.round((AudioState.sink?.audio?.volume ?? 0) * 100)
         color: Theme.text
         font.pixelSize: 13
         background: Rectangle {
@@ -49,9 +49,9 @@ Column {
         onActiveFocusChanged: {
           if (!activeFocus) {
             if (acceptableInput) {
-              AudioState.sink.audio.volume = parseInt(text) / 100
+              if (AudioState.sink?.audio) AudioState.sink.audio.volume = parseInt(text) / 100
             } else {
-              text = Qt.binding(function() { return Math.round(AudioState.sink.audio.volume * 100) })
+              text = Qt.binding(function() { return Math.round((AudioState.sink?.audio?.volume ?? 0) * 100) })
             }
           }
         }
@@ -76,9 +76,9 @@ Column {
         width: 80
         from: 0
         to: 1
-        value: AudioState.sink.audio.volume
+        value: AudioState.sink?.audio?.volume ?? 0
         onMoved: {
-          AudioState.sink.audio.volume = value
+          if (AudioState.sink?.audio) AudioState.sink.audio.volume = value
         }
       }
 

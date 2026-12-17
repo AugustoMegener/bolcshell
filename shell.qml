@@ -9,6 +9,9 @@ import "./Panel/SideBarPanel/SideBarPanelRight"
 import "./MainMenu/"
 import "./DynamicIsland/"
 import "./ShellWindow/"
+import "./ShellState/"
+import "./Theme/"
+import "./GreetingsWindow"
 
 ShellRoot { 
   id: root 
@@ -40,7 +43,9 @@ ShellRoot {
 
   }
 
-  // MainMenu {} 
+  MainMenu {} 
+
+  GreetingsWindow {}
 
   DynamicIsland {  
     anchors { top: true } 

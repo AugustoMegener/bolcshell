@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import QtQuick.Controls.Basic 
 import Quickshell.Bluetooth 
@@ -159,14 +160,33 @@ Item {
                   id: deviceRow
                   anchors.left: parent.left
                   spacing: 5
-                  Image {
-                    source: Quickshell.iconPath(device.modelData.icon, true) || Qt.resolvedUrl("../../assets/icons/bluetooth.svg")
-
+                  Item {
                     width: 30
-                    fillMode: Image.PreserveAspectFit
+                    height: 30
 
-                    Component.onCompleted: {
-                      // console.log(Quickshell.iconPath(device.modelData.icon))
+                    Image {
+                      id: deviceIcon
+                      anchors.fill: parent
+                      source: Quickshell.iconPath(device.modelData.icon, true) || Qt.resolvedUrl("../../assets/icons/bluetooth.svg")
+                      fillMode: Image.PreserveAspectFit
+                      visible: false
+                      sourceSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
+
+                      layer.enabled: true
+                      layer.smooth: true
+                      layer.textureSize: Qt.size(Math.ceil(width * Screen.devicePixelRatio), Math.ceil(height * Screen.devicePixelRatio))
+
+                      Component.onCompleted: {
+                        // console.log(Quickshell.iconPath(device.modelData.icon))
+                      }
+                    }
+
+                    MultiEffect {
+                      anchors.fill: deviceIcon
+                      source: deviceIcon
+                      brightness: 1.0
+                      colorization: 1.0
+                      colorizationColor: Theme.dim
                     }
                   }
                   Column {
@@ -341,10 +361,30 @@ Item {
                       anchors.verticalCenter: parent.verticalCenter
                       spacing: 5
 
-                      Image {
-                        source: Quickshell.iconPath(pairable.modelData.icon, true) || Qt.resolvedUrl("../../assets/icons/bluetooth.svg")
+                      Item {
                         width: 20
-                        fillMode: Image.PreserveAspectFit
+                        height: 20
+
+                        Image {
+                          id: pairableIcon
+                          anchors.fill: parent
+                          source: Quickshell.iconPath(pairable.modelData.icon, true) || Qt.resolvedUrl("../../assets/icons/bluetooth.svg")
+                          fillMode: Image.PreserveAspectFit
+                          visible: false
+                          sourceSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
+
+                          layer.enabled: true
+                          layer.smooth: true
+                          layer.textureSize: Qt.size(Math.ceil(width * Screen.devicePixelRatio), Math.ceil(height * Screen.devicePixelRatio))
+                        }
+
+                        MultiEffect {
+                          anchors.fill: pairableIcon
+                          source: pairableIcon
+                          brightness: 1.0
+                          colorization: 1.0
+                          colorizationColor: Theme.dim
+                        }
                       }
 
                       Text {

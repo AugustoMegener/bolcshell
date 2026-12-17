@@ -2,7 +2,7 @@ import Quickshell
 import QtQuick
 import "../ShellState/"
 import "./TopBar/"
-import "./Border/"
+import "./Background/"
 import "./SideBar/LeftSideBar/"
 import "./SideBar/RightSideBar/"
 
@@ -18,8 +18,16 @@ PanelWindow {
     right: true
   }
 
+ /* Timer {
+    running: ShellState.started
+    repeat: false
+    interval: ShellState.animationSpeedSec * 1000
+    onTriggered: root.aboveWindows = false
+  }*/
+
   exclusionMode: ExclusionMode.Ignore
   aboveWindows: false
+
   color: "transparent"
 
   property int leftWidth: ShellState.sidebarLeftOpen ? 300 : 52
@@ -57,7 +65,7 @@ PanelWindow {
       height: 50
     }
 
-    Border {
+    Background {
       anchors.top: topBar.bottom
       anchors.bottom: parent.bottom
       anchors.left: parent.left
@@ -86,6 +94,16 @@ PanelWindow {
   Item {
     anchors.top: parent.top
     anchors.right: parent.right
+
+    anchors.topMargin: ShellState.started? 0 : -height
+
+
+    Behavior on anchors.topMargin {
+      NumberAnimation {
+        duration: ShellState.animationSpeedSec * 100
+        easing.type: Easing.InOutQuad
+      }
+    }
 
     width: 44
     height: 60

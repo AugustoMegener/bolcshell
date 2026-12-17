@@ -17,14 +17,6 @@ ShellRoot {
 
 
 
-  Component.onCompleted: {
-
-    if (Greetd.state == GreetdState.Inactive && ShellState.cache.lastGreeterUser && ShellState.cache.lastGreeterSession) {
-
-      Greetd.createSession(ShellState.cache.lastGreeterUser)
-    }
-  }
-
   PanelWindow {
 
     focusable: true
@@ -41,13 +33,13 @@ ShellRoot {
     Behavior on color {
       ColorAnimation {
         from: "black"
-        to: Theme.background
-        duration: 350
+        to:  "#26211c" 
+        duration: ShellState.animationSpeedSec * 100
       }
     }
 
     Component.onCompleted: {
-      color = Theme.background
+      color =  "#26211c" 
     }
 
 
@@ -66,7 +58,7 @@ ShellRoot {
 
       Behavior on anchors.topMargin {
         NumberAnimation {
-          duration: 350
+          duration: ShellState.animationSpeedSec * 100
           easing.type: Easing.InOutQuad
         }
       }
@@ -167,14 +159,14 @@ ShellRoot {
 
       Behavior on width {
         NumberAnimation {
-          duration: 350
+          duration: ShellState.animationSpeedSec * 100
           easing.type: Easing.InOutQuad
         }
       }
 
       Behavior on height {
         NumberAnimation {
-          duration: 35
+          duration: ShellState.animationSpeedSec * 10
           easing.type: Easing.InOutQuad
         }
       }
@@ -182,7 +174,7 @@ ShellRoot {
 
       Behavior on opacity {
         NumberAnimation {
-          duration: 350
+          duration: ShellState.animationSpeedSec * 100
           easing.type: Easing.InOutQuad
         }
       }

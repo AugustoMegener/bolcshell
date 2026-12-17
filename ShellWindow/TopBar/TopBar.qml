@@ -3,7 +3,7 @@ import "../../Theme"
 import "./TopBarLeft"
 import "./TopBarRight"
 import QtQuick.Layouts
-import "../../SideBarPanel/"
+import "../../ShellState/"
 
 
 Rectangle {
@@ -13,20 +13,29 @@ Rectangle {
 
   Item {
     x: 10
-    y: 10
+    y: ShellState.started? 10 : -height
     width: parent.width - 20
     height: parent.height - 10
+
+
+
+    Behavior on y {
+      NumberAnimation {
+        duration: ShellState.animationSpeedSec * 100
+        easing.type: Easing.InOutQuad
+      }
+    }
 
     TopBarLeft {
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      leftPadding: SideBarState.leftOpen? 15 : 0
+      leftPadding: ShellState.sidebarLeftOpen? 15 : 0
     }
 
     TopBarRight {
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      rightPadding: SideBarState.rightOpen? 15 : 0
+      rightPadding: ShellState.sidebarRightOpen? 15 : 0
     }
   }
 }

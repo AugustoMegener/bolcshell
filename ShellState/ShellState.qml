@@ -6,28 +6,63 @@ import Quickshell.Io
 import QtQuick
 import Quickshell.Wayland
 import Quickshell.Hyprland
-import "../SideBarPanel/"
 import "../MainMenu/"
 import Qt.labs.folderlistmodel
 
 Singleton {
   id: root 
 
+  property bool testing: Quickshell.env("TESTING") == 1
+
 
   property int sidebarLeftWidth: 300
   property int sidebarRightWidth: 300
-  property bool sidebarLeftOpen: false
-  property bool sidebarRightOpen: false
+  
+  PersistentProperties {
+    id: sidebarLeftOpenProp
+    reloadableId: "value"
+
+    property bool value: false
+  }
+
+  property alias sidebarLeftOpen: sidebarLeftOpenProp.value
+
+
+  PersistentProperties {
+    id: sidebarRightOpenProp
+    reloadableId: "value"
+
+    property bool value: false
+  }
+
+  property alias sidebarRightOpen: sidebarRightOpenProp.value
+
+
   property bool sidebarClickLock: false
 
   property bool sidebarLeftAnimating: false
   property bool sidebarRightAnimating: false
 
   property int animationSpeedSec: 5
-  property bool started: false
+
+  property bool completed: testing
 
   Timer {
-    interval: 2000
+    interval: 1
+    running: !root.completed
+    repeat: false
+    onTriggered: root.completed = true
+  }
+
+  Component.onCompleted: {
+    systemSectionIndex = Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 0
+
+  }
+
+  property bool started: testing
+
+  Timer {
+    interval: root.animationSpeedSec * 1000
     running: !root.started
     repeat: false
 
@@ -42,8 +77,6 @@ Singleton {
   }
 
   property int systemSectionIndex
-
-  Component.onCompleted: systemSectionIndex = Hyprland.focusedWorkspace.id 
 
   property int visibleWorkspacesAmount: Math.max(4, ...Hyprland.workspaces.values.map((it) => { return it.id }))
 
@@ -79,9 +112,9 @@ Singleton {
   }
 
   readonly property var sessionDirs: (Quickshell.env("XDG_DATA_DIRS") || "/usr/local/share:/usr/share")
-  .split(":")
-  .filter(dir => dir.length > 0)
-  .map(dir => dir + "/wayland-sessions")
+    .split(":")
+    .filter(dir => dir.length > 0)
+    .map(dir => dir + "/wayland-sessions")
 
   function collectSessions() {
     foundSessions.clear()

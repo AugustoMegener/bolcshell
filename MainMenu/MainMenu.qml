@@ -1,18 +1,15 @@
 import Quickshell
+
 import QtQuick
-import QtQuick.Effects
 
 import "../MainMenu"
 import "../Theme"
 import "./PowerManager/"
-import "../Greetd/LoginWindow/"
+import "../ShellState/"
+import "../Misc/Border/"
 
 PanelWindow {
   id: modal
-
-  color: "transparent"
-  visible: MainMenuState.isMainMenuOpen || card.opacity > 0
-  focusable: true
 
   anchors {
     top: true
@@ -21,106 +18,77 @@ PanelWindow {
     right: true
   }
 
+  property int animationSpeed: ShellState.animationSpeedSec * 300
+  property bool isMainMenuOpen: MainMenuState.isMainMenuOpen
+  property bool isOpen: false
 
-  Item {
+  onIsMainMenuOpenChanged: {
+    if (isMainMenuOpen)
+      isOpen = true
+    else
+      closeDelay.start()
+  }
+
+  Timer {
+    id: closeDelay
+    repeat: false
+    interval: modal.animationSpeed
+    onTriggered: modal.isOpen = false
+  }
+
+  property bool started: ShellState.testing
+
+  Timer {
+    running: !modal.started
+    interval: ShellState.animationSpeedSec * 1000 + modal.animationSpeed
+    repeat: false
+    onTriggered: modal.started = true
+  }
+
+  color: "transparent"
+  visible: isOpen || !modal.started
+
+  onVisibleChanged: MainMenuState.isMainMenuActive = visible
+
+  focusable: true
+
+  Border {
     anchors.fill: parent
+    refWidth: modal.screen.width
+    refHeight: modal.screen.height
+    state: modal.isMainMenuOpen || !ShellState.started ? "" : "open"
+    thicknessAnimSpeed: modal.animationSpeed / 2
+    radiusAnimSpeed: modal.animationSpeed
 
-    property bool isOpen: MainMenuState.isMainMenuOpen
-
-    onIsOpenChanged: {
-      if (isOpen) {
-        cardCloseAnim.stop()
-        card.opacity = 0
-        cardTranslate.y = 40
-        cardOpenAnim.start()
-        borderShader.thickness = modal.height * 1.05
-        borderShader.innerRadius = modal.height * 1.05 / 2
-      } else {
-        cardOpenAnim.stop()
-        cardCloseAnim.start()
-        borderShader.thickness = 10.5
-        borderShader.innerRadius = 12
-      }
-    }
+    //openThickness: 0
+  }
 
 
-    ShaderEffect {
-      id: borderShader
-      anchors.fill: parent
-      enabled: false
-      fragmentShader: Qt.resolvedUrl("../assets/shaders/border.frag.qsb")
-      property real thickness: 10.5
+  PowerManager {
+    id: card
 
-      Behavior on thickness {
-        NumberAnimation {
-          duration: 250
-          easing.type: Easing.InOutCubic
-        }
-      }
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottomMargin: !modal.isMainMenuOpen ? -height : 10
 
-      Behavior on innerRadius {
-        NumberAnimation {
-          duration: 250
-          easing.type: Easing.InOutCubic
-        }
-      }
-      property real innerRadius: 12
-      property real w: width
-      property real h: height
-      property color borderColor: Theme.background
-      property real innerThickness: 1
-      property color innerColor: borderWindow.hasTiledWindow? "#2b2622" : "#3d332a"
-      property real shadowSize: 18
-      property color shadowColor: "#BF1f1910"
-    }
+    opacity: modal.isMainMenuOpen ? 1 : 0
 
-    PowerManager {
-      id: card
+    radius: 12
+    color: Theme.foreground
+    border.color: Theme.border
 
-
-      anchors.bottom: parent.bottom
-      anchors.horizontalCenter: parent.horizontalCenter
-      anchors.bottomMargin: 10
-
-
-      radius: 12
-      color: Theme.foreground
-      border.color: Theme.border
-
-      opacity: 0
-
-      transform: Translate {
-        id: cardTranslate
-        y: 40
-      }
-
+    Behavior on anchors.bottomMargin {
       NumberAnimation {
-        id: cardOpenAnim
-
-        target: cardTranslate
-        property: "y"
-        to: 0
-        duration: 300
-        easing.type: Easing.OutCubic
-
-        onStarted: card.opacity = 1
-      }
-
-      NumberAnimation {
-        id: cardCloseAnim
-
-        target: cardTranslate
-        property: "y"
-        to: 40
-        duration: 300
-        easing.type: Easing.InCubic
-
-        onStopped: {
-          card.opacity = 0
-          cardTranslate.y = 40
-        }
+        duration: modal.animationSpeed
+        easing.type: Easing.InOutQuad
       }
     }
 
+    Behavior on opacity {
+      NumberAnimation {
+        duration: modal.animationSpeed
+        easing.type: Easing.InOutQuad
+      }
+    }
   }
 }

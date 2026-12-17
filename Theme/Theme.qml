@@ -3,25 +3,26 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 import Quickshell.Io
+import "../ShellState/"
 
 Singleton {
 
   FileView {
-      id: osRelease
-      path: "/etc/os-release"
-      watchChanges: false
-      onTextChanged: {
-          const match = osRelease.text().match(/^ID=(.+)$/m);
-          if (match) distroId = match[1].trim();
-      }
+    id: osRelease
+    path: "/etc/os-release"
+    watchChanges: false
+    onTextChanged: {
+      const match = osRelease.text().match(/^ID=(.+)$/m);
+      if (match) distroId = match[1].trim();
+    }
   }
 
   property string distroId: "linux"
 
   Component.onCompleted: {
-      const text = osRelease.text();
-      const match = text.match(/^ID=(.+)$/m);
-      if (match) distroId = match[1].trim();
+    const text = osRelease.text();
+    const match = text.match(/^ID=(.+)$/m);
+    if (match) distroId = match[1].trim();
   }
 
   readonly property color colorPurple: "#4a4cba"
@@ -41,7 +42,15 @@ Singleton {
   readonly property color transparent: "#00000000"
   readonly property string innershadowShader: "assets/shaders/innershadow.frag.qsb"
   readonly property color accent: colorYellow
-  readonly property color background: "#26211c"
+  property color background: ShellState.completed? "#26211c" : "black"
+
+  Behavior on background {
+
+    ColorAnimation {
+      duration: ShellState.animationSpeedSec * 500
+    }
+  }
+
   readonly property color textInputBackground: "#1c1712"
   readonly property color  darkBackgound: "#1b1714"
   readonly property color foreground: "#2e261f"
@@ -58,9 +67,9 @@ Singleton {
   readonly property color dangerButtonColor: "#e02f29"
 
   readonly property color breadcumbColor: "#917959"
- readonly property color fileHeaderTitleColor: "#ab916d"
- readonly property color breadcrumbSeparatorColor: "#3b3026"
- 
+  readonly property color fileHeaderTitleColor: "#ab916d"
+  readonly property color breadcrumbSeparatorColor: "#3b3026"
+
   readonly property int fontSize: 14
 
 
@@ -100,11 +109,11 @@ Singleton {
   }
 
   function mixColors(colorA, colorB, ratio) {
-      return Qt.rgba(
-          colorA.r * (1 - ratio) + colorB.r * ratio,
-          colorA.g * (1 - ratio) + colorB.g * ratio,
-          colorA.b * (1 - ratio) + colorB.b * ratio,
-          colorA.a * (1 - ratio) + colorB.a * ratio
-      )
+    return Qt.rgba(
+      colorA.r * (1 - ratio) + colorB.r * ratio,
+      colorA.g * (1 - ratio) + colorB.g * ratio,
+      colorA.b * (1 - ratio) + colorB.b * ratio,
+      colorA.a * (1 - ratio) + colorB.a * ratio
+    )
   }
 }

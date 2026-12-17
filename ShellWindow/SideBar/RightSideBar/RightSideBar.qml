@@ -1,7 +1,7 @@
 import QtQuick
 import "../../../Theme"
 import QtQuick.Layouts
-import "../../../SideBarPanel/SideBarToggle"
+import "../SideBarToggle"
 import "../../../Components/SectionBox/"
 import "../../../Components/QuickSettings/"
 import "../../../Components/BluetoothMenu/"
@@ -50,7 +50,7 @@ Rectangle {
     SectionBox {
       //visible: SideBarState.rightOpen
 
-      tabBarSizeOffset: toggle.width 
+      tabBarSizeOffset: 33
       Layout.preferredHeight: parent.height / 3
 
       Layout.maximumHeight: parent.height / 3
