@@ -9,15 +9,15 @@ import "./Panel/SideBarPanel/SideBarPanelRight"
 import "./MainMenu/"
 import "./DynamicIsland/"
 import "./ShellWindow/"
-import "./ShellState/"
-import "./Theme/"
 import "./GreetingsWindow"
+import "./WallpapaperWindow/"
 
 ShellRoot { 
   id: root 
 
   MainMenuShortcut {} 
 
+  WallpapaperWindow {}
 
   SideBarPanelRight {
 
