@@ -1,7 +1,10 @@
 import Quickshell
 import QtQuick
+import "../ShellState/"
 
 PanelWindow {
+
+  color: "transparent"
 
   anchors {
     top: true
@@ -14,6 +17,7 @@ PanelWindow {
   aboveWindows: false
 
   Image {
+    visible: ShellState.completed
     anchors.fill: parent
     source: "../assets/wallpapers/1.png"
   }
