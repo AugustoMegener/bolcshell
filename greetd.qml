@@ -32,8 +32,6 @@ ShellRoot {
 
     Behavior on color {
       ColorAnimation {
-        from: "black"
-        to:  "#26211c" 
         duration: ShellState.animationSpeedSec * 100
       }
     }
