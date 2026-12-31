@@ -39,7 +39,8 @@ PanelWindow {
 
         states: [
             State {
-                name: DynamicIslandState.State.Idle
+              name: DynamicIslandState.State.Idle
+
                 PropertyChanges {
                     islandRect.width: 50
                     islandRect.radius: 16
@@ -66,8 +67,8 @@ PanelWindow {
                     logoOverlay.height: 40
                 }
                 PropertyChanges {
-                    icon.width: 40
-                    icon.height: 40
+                    image.width: 40
+                    imageimage.height: 40
                 }
             }
         ]
@@ -79,7 +80,7 @@ PanelWindow {
         }
 
         Image {
-            id: icon
+            id: image
             anchors.centerIn: parent
             width: 28
             height: 28
@@ -90,8 +91,8 @@ PanelWindow {
 
         MultiEffect {
             id: logoOverlay
-            anchors.fill: icon
-            source: icon
+            anchors.fill: image
+            source: image
             brightness: 1.0
             colorization: 1.0
             colorizationColor: Theme.activeAltColor
